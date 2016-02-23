@@ -1,6 +1,3 @@
-Docker instructions
-------
-
 You can use docker to run the wiki:
 
 ```bash
