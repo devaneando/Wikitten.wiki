@@ -1,1 +1,1 @@
-    url.rewrite = ("^/(?!static/)(.*)$" => "/index.php")
+    url.rewrite = ("^/(?!static/).*$" => "/index.php")
