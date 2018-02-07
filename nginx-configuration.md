@@ -1,4 +1,4 @@
-Here is an exemple of nginx configuration for Wikitten
+Here is an example of nginx configuration for Wikitten
 ```
 # serve static files directly
 location ~* ^/static/(css|js|img|fonts)/.+.(jpg|jpeg|gif|css|png|js|ico|html|xml|txt|swf|pdf|txt|bmp|eot|svg|ttf|woff|woff2)$ {
