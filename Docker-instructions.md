@@ -1,4 +1,21 @@
-You can use Docker to run the wiki:
+You can use Docker to run the wiki!
+
+If you do not want to use the default library folder, create a `.env` file and set `HOST_LIBRARY` to the folder you have your markdown files o your own computer.
+
+```bash
+cp .env.dist .env
+vi .env
+# Change the `HOST_LIBRARY=/path/to/markdown/files`
+HOST_LIBRARY=/path/to/markdown/files
+```
+
+Remember to keep the the LIBRARY line on your `config.php` file commented.
+
+```php
+// define('LIBRARY', '/path/to/wiki/library');
+```
+
+Build the images and run the container.
 
 ```bash
 docker build -t wikitten .
