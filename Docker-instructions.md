@@ -1,15 +1,19 @@
 You can use Docker to run the wiki!
 
-If you do not want to use the default library folder, create a `.env` file and set `HOST_LIBRARY` to the folder you have your markdown files o your own computer.
+First thing, create your `.env` file.
+
+You can set the port where you want to use Wikitten by changing the `HTTP_PORT` and use another library folder by changing `LIBRARY_FOLDER`.
+
+The `LIBRARY_FOLDER` will be mounted by docker-composer in `/var/www/html/library`.
 
 ```bash
-cp .env.dist .env
-vi .env
-# Change the `HOST_LIBRARY=/path/to/markdown/files`
-HOST_LIBRARY=/path/to/markdown/files
+$ cp docker/.env.example docker/.env
+$ cat docker/.env
+HTTP_PORT=9000
+LIBRARY_FOLDER=../library
 ```
 
-Remember to keep the the LIBRARY line on your `config.php` file commented.
+Remember that docker-composer will mount the `LIBRARY` in `/var/www/html/library`, make sure your `config.php` reflect that or has the `LIBRARY` line commented.
 
 ```php
 // define('LIBRARY', '/path/to/wiki/library');
@@ -18,15 +22,20 @@ Remember to keep the the LIBRARY line on your `config.php` file commented.
 Build the images and run the container.
 
 ```bash
-docker build -t wikitten .
-docker run -it --name wikitten -v `pwd`:/var/www -p 9000:9000 wikitten
+cd Wikitten/docker
+sudo docker-compose build --force-rm --no-cache
+sudo docker-compose up --detach --force-recreate --remove-orphans'
 ```
 
-This will build the Docker container using the Dockerfile in this repository and then run the container mounting the current directory as the web root and exposing port 9000 from inside the container back to your machine.
+With these commands docker and docker-compose will:
 
-This will enable you to go to [http://localhost:9000](http://localhost:9000) and view the wiki.
+- Create a `wikitten` image based on `docker/Dockerfile`.
+- Start a `wikitten` container and
+    - mount the `Wikitten` folder to the container's `/var/www/html` folder;
+    - mount the `LIBRARY` folder to the container's `/var/www/html/library` folder;
+    - mount the `docker/logs` folder to the container's `/var/log/apache2` folder;
 
-Also there is a docker-composer file provided.
+Wikitten will be then available at [http://localhost:9000](http://localhost:9000).
 
 This will stop you having to run the above commands and just run a single one:
 ```bash
